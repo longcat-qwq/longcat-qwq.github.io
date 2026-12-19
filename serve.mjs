@@ -1,0 +1,21 @@
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PORT = Number(process.env.PORT || 8765);
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".svg": "image/svg+xml", ".mp3": "audio/mpeg", ".webp": "image/webp", ".ico": "image/x-icon" };
+
+http.createServer((req, res) => {
+  const url = decodeURIComponent((req.url || "/").split("?")[0]);
+  const file = path.join(ROOT, url === "/" ? "index.html" : url);
+  if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
+  fs.readFile(file, (err, data) => {
+    if (err) { res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("404 " + url); return; }
+    res.writeHead(200, { "content-type": TYPES[path.extname(file).toLowerCase()] || "application/octet-stream" });
+    res.end(data);
+  });
+}).listen(PORT, "127.0.0.1", () => {
+  console.log("公路之王 本地副本已启动: http://127.0.0.1:" + PORT + "/");
+});

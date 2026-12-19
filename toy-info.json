@@ -1,0 +1,37 @@
+{
+  "id": 33315629557760,
+  "title": "公路之王",
+  "poster_url": "https://i0.hdslb.com/bfs/static/toy/app/8DkzedG4BWFyzXfX/poster_15906.jpg",
+  "poster_width": 1448,
+  "poster_height": 1086,
+  "icon_url": "https://i0.hdslb.com/bfs/static/toy/app/8DkzedG4BWFyzXfX/icon_27663_upload.png",
+  "share_icon_url": "https://i0.hdslb.com/bfs/static/toy/app/8DkzedG4BWFyzXfX/share_icon_14873.png",
+  "url": "https://www.bilibili.com/toy/8DkzedG4BWFyzXfX/index.html",
+  "version": 26,
+  "dyn_id": "1248214747214512198",
+  "rid": "409202731",
+  "category": "GAME",
+  "theme": "dark",
+  "immersive_adapted": false,
+  "user_info": {
+    "mid": 3546768352479488,
+    "name": "二二QvQ",
+    "face": "https://i2.hdslb.com/bfs/face/e8cc75c0a9e685b7a113fb007009a690df01d3d0.jpg"
+  },
+  "dyn_stat": {
+    "like": 9061,
+    "favorite": 10824,
+    "comment": 912,
+    "share": 29
+  },
+  "user_action": {
+    "like": false,
+    "favorite": false,
+    "follow": false
+  },
+  "stat": {
+    "pv": 2836264
+  },
+  "ctime": 1789461043,
+  "mtime": 1794989905
+}
