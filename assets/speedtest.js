@@ -1,4 +1,4 @@
-const TEST_URL = "https://h3.speed.cloudflare.com/__down?bytes=90000000";
+const TEST_URL = "https://v4.gh-proxy.org/https://github.com/zerx-lab/FluxDown/releases/download/v0.6.14/FluxDown-0.6.14-android-arm64-v8a.apk";
 var testInProgress = false;
 var totalDownloadedGlobally = 0.0;
 var speedSteps = [0, 5, 10, 20, 50, 75, 100];
