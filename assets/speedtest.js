@@ -1,4 +1,4 @@
-const TEST_URL = "https://cachefly.cachefly.net/100mb.test";
+const TEST_URL = "https://h3.speed.cloudflare.com/__down?bytes=90000000";
 var testInProgress = false;
 var totalDownloadedGlobally = 0.0;
 var speedSteps = [0, 5, 10, 20, 50, 75, 100];
