@@ -52,7 +52,7 @@ html[data-platform=toy] .mod233-panel{position:absolute;left:50%;top:50%;width:7
 html[data-platform=toy] .mod233-panel header{height:56px;box-sizing:border-box;padding-bottom:12px;margin-bottom:14px;}
 html[data-platform=toy] .mod233-panel h2{font-size:26px;margin:0;}
 html[data-platform=toy] .mod233-content{flex:1;overflow:hidden;}
-html[data-platform=toy] .mod233-content [role=group]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin:0;height:100%;}
+html[data-platform=toy] .mod233-content [role=group]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;margin:0;height:100%;}
 html[data-platform=toy] .mod233-card{display:flex;flex-direction:column;width:auto;min-width:0;height:100%;margin:0;padding:10px;box-sizing:border-box;}
 html[data-platform=toy] .mod233-card-head{align-items:flex-start;}
 html[data-platform=toy] .mod233-icon{width:30px;height:30px;font-size:20px;margin-right:9px;}
@@ -68,10 +68,16 @@ html[data-platform=toy] .mod233-keypad header{padding-bottom:0;margin-bottom:0;}
 html[data-platform=toy] .mod233-keypad-value{margin-top:10px;padding:8px 12px;}
 html[data-platform=toy] .mod233-keypad p{margin:8px 0 12px;}
 html[data-platform=toy] .mod233-keypad-grid button{height:42px;min-height:42px;}
-/* Five cards retain the same logical size, with a compact cruise editor. */
+/* Seven cards: 4 columns x 2 rows, compact type so the footer buttons line up. */
 html[data-platform=toy] .mod233-card h3{font-size:16px;}
 html[data-platform=toy] .mod233-icon{width:26px;height:26px;font-size:18px;margin-right:6px;}
 html[data-platform=toy] .mod233-card p{font-size:12px;line-height:1.35;}
 html[data-platform=toy] .mod233-card-foot button{min-height:34px;margin-top:4px;font-size:15px;}
 html[data-platform=toy] .mod233-setting{padding:4px;margin-top:4px;}
 html[data-platform=toy] .mod233-setting [data-speed-edit]{min-height:28px;font-size:18px;padding:2px 4px;}
+.mod233-traffic{margin-top:4px;padding:4px 6px;background:#171c21;border-radius:2px;font-size:12px;color:#9ab1b6;}
+.mod233-traffic label{display:flex;justify-content:space-between;align-items:center;}
+.mod233-traffic output{color:#edb94f;font-weight:bold;font-size:15px;}
+.mod233-traffic input{display:block;width:100%;height:18px;margin:2px 0 0;accent-color:#edb94f;touch-action:pan-y;}
+.mod233-traffic input:disabled{opacity:.4;}
+

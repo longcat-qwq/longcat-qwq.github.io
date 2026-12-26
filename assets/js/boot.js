@@ -20,7 +20,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 (function installPlayerSettings() {
   if (window.RoadKingSettings) return;
   var KEY = "drive-player-settings-v1";
-  var FEATURES = ["invincible", "cruise", "speed", "drone", "autoReverse", "density", "motorcycles", "ramps", "rampInterval", "storm", "fog", "snow"];
+  var FEATURES = ["invincible", "cruise", "speed", "drone", "autoReverse", "freeRoam", "lockSpeed", "traffic", "density", "motorcycles", "ramps", "rampInterval", "storm", "fog", "snow"];
   var WEATHER = ["storm", "fog", "snow"];
   var DEFAULTS = {
     "display.orientation": "portrait",
@@ -30,6 +30,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     "vehicle": "sedan",
     "audio.bgmVolume": 50,
     "mods.target": 300,
+    "mods.lockTarget": 300,
+    "mods.traffic": 100,
     "mods.density": "normal",
     "mods.rampInterval": 1e3,
     "controlLayout.portrait": {},
@@ -73,7 +75,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (allowed[k]) return allowed[k].indexOf(v) >= 0 ? v : void 0;
     if (k === "graphics.lighting") return typeof v === "boolean" ? v : void 0;
     if (k === "audio.bgmVolume") return numeric(v, 0, 100);
-    if (k === "mods.target") return numeric(v, 0, 300);
+    if (k === "mods.target") return numeric(v, 0, 1e6);
+    if (k === "mods.lockTarget") return numeric(v, 0, 1e6);
+    if (k === "mods.traffic") return numeric(v, 0, 200);
     if (k === "mods.rampInterval") return numeric(v, 200, 2e3);
     if (k.indexOf("mods.on.") === 0 || k.indexOf("unlocks.") === 0) return typeof v === "boolean" ? v : void 0;
     if (k.indexOf("controlLayout.") === 0) {
@@ -158,7 +162,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       controlLayout: { portrait: value("controlLayout.portrait"), landscape: value("controlLayout.landscape") },
       vehicle: value("vehicle"),
       audio: { bgmVolume: value("audio.bgmVolume") },
-      mods: { on: {}, target: value("mods.target"), density: value("mods.density"), rampInterval: value("mods.rampInterval") },
+      mods: { on: {}, target: value("mods.target"), lockTarget: value("mods.lockTarget"), traffic: value("mods.traffic"), density: value("mods.density"), rampInterval: value("mods.rampInterval") },
       unlocks: {},
       assistant: { positions: {}, weather: [] }
     };
@@ -203,7 +207,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       display: ["drive-display-settings", JSON.stringify(s.display)],
       vehicle: ["drive-vehicle", s.vehicle],
       audio: ["drive-bgm-volume", String(s.audio.bgmVolume)],
-      mods: ["drive-233-mod-runtime", JSON.stringify({ on: s.mods.on, target: s.mods.target, density: s.mods.density, rampInterval: s.mods.rampInterval })],
+      mods: ["drive-233-mod-runtime", JSON.stringify({ on: s.mods.on, target: s.mods.target, lockTarget: s.mods.lockTarget, traffic: s.mods.traffic, density: s.mods.density, rampInterval: s.mods.rampInterval })],
       unlocks: ["drive-233-ad-unlocked-v1", JSON.stringify(s.unlocks)],
       assistant: ["drive-233-assistant-position", JSON.stringify(s.assistant.positions)]
     };
@@ -256,7 +260,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (own(patch, k)) p["controlLayout." + k] = patch[k];
     });
     else if (section === "mods" && object(patch)) {
-      ["target", "density", "rampInterval"].forEach(function(k) {
+      ["target", "lockTarget", "traffic", "density", "rampInterval"].forEach(function(k) {
         if (own(patch, k)) p["mods." + k] = patch[k];
       });
       if (object(patch.on)) FEATURES.forEach(function(k) {
@@ -296,7 +300,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     });
     var m = parse(read(n, "drive-233-mod-runtime"));
     if (object(m)) {
-      ["target", "density", "rampInterval"].forEach(function(k) {
+      ["target", "lockTarget", "traffic", "density", "rampInterval"].forEach(function(k) {
         legacyField("mods." + k, m[k]);
       });
       if (object(m.on)) FEATURES.forEach(function(k) {

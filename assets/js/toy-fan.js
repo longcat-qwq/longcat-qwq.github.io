@@ -11,19 +11,19 @@
  var ball=document.createElement('button');ball.type='button';ball.className='mod233-ball';ball.setAttribute('aria-label','打开粉丝助手');ball.textContent='粉丝\n助手';document.body.appendChild(ball);
  var overlay=document.createElement('div');overlay.className='mod233-overlay';overlay.hidden=true;
  var categories=[['drive','驾驶增强']];
- var cards={drive:[['invincible','无敌驾驶','碰撞不受伤，撞飞其他车辆','盾'],['cruise','定速驾驶','保持目标速度，踩刹车退出','速'],['speed','极速模式','最高速度上限提升至 9999','∞'],['drone','无人机常驻','正常、狂暴模式也可召唤无人机','飞'],['autoReverse','掉头倒车','掉头完成后自动切换倒车挡','↶']]};
- function card(item){var extra=item[0]==='rampInterval'?'<div class="mod233-interval"><label for="mod233-ramp-interval">出现间隔 <output id="mod233-ramp-value" for="mod233-ramp-interval">1000 米</output></label><input id="mod233-ramp-interval" type="range" min="200" max="2000" step="100" value="1000" aria-label="斜坡车出现间隔" disabled><div><span>200 米 · 频繁</span><span>2000 米 · 稀少</span></div></div>':item[0]==='cruise'?'<div class="mod233-setting"><span>目标速度</span><span class="mod233-value">300 <small>km/h</small></span></div>':item[0]==='density'?'<div class="mod233-pills"><span>空路</span><span>稀疏</span><span class="selected">正常</span><span>密集</span></div>':'';return '<article class="mod233-card"><div class="mod233-card-head"><span class="mod233-icon" aria-hidden="true">'+item[3]+'</span><div><h3>'+item[1]+'</h3><p>'+item[2]+'</p></div></div>'+extra+'<div class="mod233-card-foot"><span class="mod233-access" data-state="'+item[0]+'"></span><button type="button" data-feature="'+item[0]+'" aria-label="关注作者解锁'+item[1]+'"><span aria-hidden="true">▷</span> 关注作者解锁</button></div></article>';}
+ var cards={drive:[['invincible','无敌驾驶','碰撞不受伤，撞飞其他车辆','盾'],['cruise','定速驾驶','保持目标速度，踩刹车退出','速'],['lockSpeed','强制锁速','强制锁定车速为设定值，可随时开关','锁'],['speed','极速模式','最高速度上限提升至 9999','∞'],['drone','无人机常驻','正常、狂暴模式也可召唤无人机','飞'],['autoReverse','掉头倒车','掉头完成后自动切换倒车挡','↶'],['freeRoam','自由操控','360°自由操控，可撞毁围栏；驶离公路进入随机地形','越'],['traffic','车流密度','拖动滑块调节车流多少，变化平滑过渡','车']]};
+ function card(item){var extra=item[0]==='rampInterval'?'<div class="mod233-interval"><label for="mod233-ramp-interval">出现间隔 <output id="mod233-ramp-value" for="mod233-ramp-interval">1000 米</output></label><input id="mod233-ramp-interval" type="range" min="200" max="2000" step="100" value="1000" aria-label="斜坡车出现间隔" disabled><div><span>200 米 · 频繁</span><span>2000 米 · 稀少</span></div></div>':item[0]==='traffic'?'<div class="mod233-traffic"><label for="mod233-traffic">目标车流 <output id="mod233-traffic-value" for="mod233-traffic">100%</output></label><input id="mod233-traffic" type="range" min="0" max="200" step="5" value="100" aria-label="车流密度" disabled></div>':(item[0]==='cruise'||item[0]==='lockSpeed')?'<div class="mod233-setting"><span>'+(item[0]==='lockSpeed'?'锁定车速':'目标速度')+'</span><span class="mod233-value">300 <small>km/h</small></span></div>':item[0]==='density'?'<div class="mod233-pills"><span>空路</span><span>稀疏</span><span class="selected">正常</span><span>密集</span></div>':'';return '<article class="mod233-card"><div class="mod233-card-head"><span class="mod233-icon" aria-hidden="true">'+item[3]+'</span><div><h3>'+item[1]+'</h3><p>'+item[2]+'</p></div></div>'+extra+'<div class="mod233-card-foot"><span class="mod233-access" data-state="'+item[0]+'"></span><button type="button" data-feature="'+item[0]+'" aria-label="关注作者解锁'+item[1]+'"><span aria-hidden="true">▷</span> 关注作者解锁</button></div></article>';}
  overlay.innerHTML='<section class="mod233-panel" role="dialog" aria-modal="true" aria-labelledby="mod233-title"><header><div><h2 id="mod233-title">粉丝助手</h2></div><button type="button" data-close aria-label="关闭粉丝助手">×</button></header><div class="mod233-tabs" role="tablist" aria-label="模组分类">'+categories.map(function(c,i){return '<button type="button" role="tab" data-tab="'+c[0]+'" id="mod233-tab-'+c[0]+'" aria-controls="mod233-page-'+c[0]+'" aria-selected="'+(i===0)+'">'+c[1]+'</button>';}).join('')+'</div><div class="mod233-content">'+categories.map(function(c,i){return '<div id="mod233-page-'+c[0]+'" role="tabpanel" aria-labelledby="mod233-tab-'+c[0]+'" '+(i?'hidden':'')+'>'+cards[c[0]].map(card).join('')+'</div>';}).join('')+'</div><div class="mod233-status" hidden></div></section>';
  overlay.querySelector('.mod233-tabs').remove();var page=overlay.querySelector('[role=tabpanel]');page.setAttribute('role','group');page.removeAttribute('aria-labelledby');page.setAttribute('aria-label','驾驶增强');document.body.appendChild(overlay);
- var unlockedFeatures={},previewOn={},target=300,densityMode='normal',rampInterval=1000;
+ var unlockedFeatures={},previewOn={},target=300,lockTarget=300,traffic=100,densityMode='normal',rampInterval=1000;
  function readPreferences(){
-  var s=settings.get();unlockedFeatures=fanAuthorized?{invincible:true,cruise:true,speed:true,drone:true,autoReverse:true}:{};previewOn=s.mods.on;
-  target=s.mods.target;densityMode=s.mods.density;rampInterval=s.mods.rampInterval;
+  var s=settings.get();unlockedFeatures=fanAuthorized?{invincible:true,cruise:true,speed:true,drone:true,autoReverse:true,freeRoam:true,lockSpeed:true,traffic:true}:{};previewOn=s.mods.on;
+  target=s.mods.target;lockTarget=Number.isFinite(Number(s.mods.lockTarget))?Number(s.mods.lockTarget):300;traffic=Number.isFinite(Number(s.mods.traffic))?Number(s.mods.traffic):100;densityMode=s.mods.density;rampInterval=s.mods.rampInterval;
  }
  function publishMods(patch){
   if(patch)settings.set('mods',patch);
   readPreferences();sync();
-  var data={on:previewOn,unlocked:unlockedFeatures,target:target,density:densityMode,rampInterval:rampInterval};
+  var data={on:previewOn,unlocked:unlockedFeatures,target:target,lockTarget:lockTarget,traffic:traffic,density:densityMode,rampInterval:rampInterval};
   root.setAttribute('data-mod-settings',JSON.stringify(data));
  }
  function setFeature(k,on){var patch={};patch[k]=on;publishMods({on:patch});}
@@ -35,22 +35,23 @@
  b.textContent=unlocked?(on?'关闭':'启用'):'▷ 关注作者解锁';b.setAttribute('aria-label',(unlocked?(on?'关闭':'启用'):'关注作者解锁')+item[1]);b.setAttribute('data-unlocked',String(unlocked));
  var article=b.closest('article');article.classList.toggle('is-unlocked',unlocked);
  var interval=article.querySelector('#mod233-ramp-interval');if(interval){interval.disabled=!unlocked;interval.value=String(rampInterval);overlay.querySelector('#mod233-ramp-value').textContent=rampInterval+' 米';}
- var settings=article.querySelector('.mod233-setting');if(settings&&!settings.querySelector('button'))settings.innerHTML='<span>目标速度</span><button id="mod233-speed" type="button" data-speed-edit aria-label="设置目标速度" aria-haspopup="dialog">300</button><small>km/h</small>';
- if(settings){var input=settings.querySelector('button');input.disabled=!unlocked;input.textContent=String(target);}
- var pills=article.querySelector('.mod233-pills');if(pills&&!pills.querySelector('button'))pills.innerHTML=['空路','稀疏','正常','密集'].map(function(label){return '<button type="button" data-density="'+label+'" aria-pressed="'+(label==='正常')+'">'+label+'</button>';}).join('');
+ var settingBox=article.querySelector('.mod233-setting');if(settingBox&&!settingBox.querySelector('button')){var isLock=k==='lockSpeed';settingBox.innerHTML='<span>'+(isLock?'锁定车速':'目标速度')+'</span><button id="'+(isLock?'mod233-lock-speed':'mod233-speed')+'" type="button" data-speed-edit="'+(isLock?'lockSpeed':'cruise')+'" aria-label="'+(isLock?'设置锁定车速':'设置目标速度')+'" aria-haspopup="dialog">300</button><small>km/h</small>';}
+ if(settingBox){var input=settingBox.querySelector('button');input.disabled=!unlocked;input.textContent=String(k==='lockSpeed'?lockTarget:target);}
+ var trafficInput=article.querySelector('#mod233-traffic');if(trafficInput){trafficInput.disabled=!unlocked;trafficInput.value=String(traffic);overlay.querySelector('#mod233-traffic-value').textContent=traffic+'%';}
+  var pills=article.querySelector('.mod233-pills');if(pills&&!pills.querySelector('button'))pills.innerHTML=['空路','稀疏','正常','密集'].map(function(label){return '<button type="button" data-density="'+label+'" aria-pressed="'+(label==='正常')+'">'+label+'</button>';}).join('');
  if(pills)pills.querySelectorAll('button').forEach(function(button){button.disabled=!unlocked;button.setAttribute('aria-pressed',String({'空路':'empty','稀疏':'sparse','正常':'normal','密集':'dense'}[button.dataset.density]===densityMode));});
  });});}
- var keypad=document.createElement('div'),draft='',replaceDigit=true;
+ var keypad=document.createElement('div'),draft='',replaceDigit=true,editKey='target';
  keypad.className='mod233-keypad';keypad.hidden=true;
- keypad.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="mod233-keypad-title"><header><h3 id="mod233-keypad-title">目标速度</h3><button type="button" data-pad="cancel" aria-label="取消输入">×</button></header><div class="mod233-keypad-value"><output aria-live="polite">300</output><small>km/h</small></div><p>0–300 km/h</p><div class="mod233-keypad-grid">'+['1','2','3','4','5','6','7','8','9','clear','0','delete'].map(function(k){return '<button type="button" data-pad="'+k+'">'+(k==='clear'?'清空':k==='delete'?'删除':k)+'</button>';}).join('')+'</div><button type="button" class="mod233-keypad-confirm" data-pad="ok">确认</button></section>';
+ keypad.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="mod233-keypad-title"><header><h3 id="mod233-keypad-title">目标速度</h3><button type="button" data-pad="cancel" aria-label="取消输入">×</button></header><div class="mod233-keypad-value"><output aria-live="polite">300</output><small>km/h</small></div><p>0–1000000 km/h</p><div class="mod233-keypad-grid">'+['1','2','3','4','5','6','7','8','9','clear','0','delete'].map(function(k){return '<button type="button" data-pad="'+k+'">'+(k==='clear'?'清空':k==='delete'?'删除':k)+'</button>';}).join('')+'</div><button type="button" class="mod233-keypad-confirm" data-pad="ok">确认</button></section>';
  overlay.appendChild(keypad);
  function closeKeypad(){keypad.hidden=true;overlay.querySelector('.mod233-panel').removeAttribute('aria-hidden');var edit=overlay.querySelector('[data-speed-edit]');if(edit)edit.focus({preventScroll:true});}
  function padKey(k){
   if(k==='cancel'){closeKeypad();return;}
-  if(k==='ok'){target=Math.min(300,Number(draft)||0);publishMods({target:target});paint();closeKeypad();return;}
+  if(k==='ok'){var val=Math.max(0,Math.min(1000000,Number(draft)||0));if(editKey==='lockTarget'){lockTarget=val;publishMods({lockTarget:lockTarget});}else{target=val;publishMods({target:target});}paint();closeKeypad();return;}
   if(k==='clear'){draft='';replaceDigit=false;}
   else if(k==='delete'){draft=draft.slice(0,-1);replaceDigit=false;}
-  else if(/^\d$/.test(k)){if(replaceDigit){draft='';replaceDigit=false;}if(draft.length<3)draft=String(Math.min(300,Number(draft+k)));}
+  else if(/^\d$/.test(k)){if(replaceDigit){draft='';replaceDigit=false;}if(draft.length<7)draft=String(Math.min(1000000,Number(draft+k)));}
   keypad.querySelector('output').textContent=draft||'0';
  }
  var adBusy=false;function unlockWithAd(){}
@@ -68,7 +69,7 @@
  overlay.addEventListener('click',function(e){
   if(adBusy)return;
   if(!keypad.hidden){var pad=e.target.closest('[data-pad]');if(pad)padKey(pad.dataset.pad);else if(e.target===keypad)closeKeypad();return;}
-  if(e.target.closest('[data-speed-edit]')){if(unlockedFeatures.cruise!==true)return;draft=String(target);replaceDigit=true;keypad.querySelector('output').textContent=draft;keypad.hidden=false;overlay.querySelector('.mod233-panel').setAttribute('aria-hidden','true');keypad.querySelector('[data-pad="ok"]').focus({preventScroll:true});return;}
+  var editBtn=e.target.closest('[data-speed-edit]');if(editBtn){var isLockEdit=editBtn.getAttribute('data-speed-edit')==='lockSpeed';if(isLockEdit?unlockedFeatures.lockSpeed!==true:unlockedFeatures.cruise!==true)return;editKey=isLockEdit?'lockTarget':'target';draft=String(isLockEdit?lockTarget:target);replaceDigit=true;keypad.querySelector('#mod233-keypad-title').textContent=isLockEdit?'锁定车速':'目标速度';keypad.querySelector('output').textContent=draft;keypad.hidden=false;overlay.querySelector('.mod233-panel').setAttribute('aria-hidden','true');keypad.querySelector('[data-pad="ok"]').focus({preventScroll:true});return;}
 
   if(e.target===overlay||e.target.closest('[data-close]')){close();return;}
   var tab=e.target.closest('[data-tab]');if(tab){overlay.querySelectorAll('[data-tab]').forEach(function(t){t.setAttribute('aria-selected',String(t===tab));});categories.forEach(function(c){overlay.querySelector('#mod233-page-'+c[0]).hidden=c[0]!==tab.dataset.tab;});overlay.querySelector('.mod233-content').scrollTop=0;return;}
@@ -80,7 +81,7 @@
  });
  overlay.addEventListener('keydown',function(e){e.stopPropagation();if(!keypad.hidden){if(/^\d$/.test(e.key)||['Backspace','Delete','Enter','Escape'].indexOf(e.key)>=0){e.preventDefault();padKey({'Backspace':'delete','Delete':'clear','Enter':'ok','Escape':'cancel'}[e.key]||e.key);return;}}else if(e.key==='Escape')close();if(e.key==='Tab'){var buttons=Array.prototype.filter.call((keypad.hidden?overlay:keypad).querySelectorAll('button,input'),function(b){return !b.disabled&&!b.closest('[hidden]');}),first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus({preventScroll:true});}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus({preventScroll:true});}}});
  overlay.addEventListener('input',function(e){
-  if(e.target.id==='mod233-ramp-interval'){rampInterval=Number(e.target.value);overlay.querySelector('#mod233-ramp-value').textContent=rampInterval+' 米';publishMods({rampInterval:rampInterval,on:{rampInterval:true}});overlay.querySelector('.mod233-status').textContent='';}
+  if(e.target.id==='mod233-ramp-interval'){rampInterval=Number(e.target.value);overlay.querySelector('#mod233-ramp-value').textContent=rampInterval+' 米';publishMods({rampInterval:rampInterval,on:{rampInterval:true}});overlay.querySelector('.mod233-status').textContent='';}else if(e.target.id==='mod233-traffic'){traffic=Number(e.target.value);overlay.querySelector('#mod233-traffic-value').textContent=traffic+'%';publishMods({traffic:traffic,on:{traffic:true}});paint();overlay.querySelector('.mod233-status').textContent='车流密度 '+traffic+'%（平滑过渡中）';}
  });
  overlay.addEventListener('keyup',function(e){e.stopPropagation();});
  // Store normalized positions separately for portrait and landscape.
